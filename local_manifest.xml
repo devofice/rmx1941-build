@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="rmx1941gh" fetch="https://github.com/" />
+  <project name="P-Salik/android_device_realme_RMX1941" path="device/realme/RMX1941" remote="rmx1941gh" revision="lineage-20.0" />
+  <project name="P-Salik/android_vendor_realme_RMX1941" path="vendor/realme/RMX1941" remote="rmx1941gh" revision="Sv2" />
+  <project name="P-Salik/android_vendor_realme_RMX1941-ims" path="vendor/realme/RMX1941-ims" remote="rmx1941gh" revision="twelve" />
+  <project name="P-Salik/android_kernel_realme_RMX1941" path="kernel/realme/RMX1941" remote="rmx1941gh" revision="Q" />
+  <project name="LineageOS/android_device_mediatek_sepolicy_vndr" path="device/mediatek/sepolicy_vndr" remote="rmx1941gh" revision="lineage-20" />
+</manifest>
