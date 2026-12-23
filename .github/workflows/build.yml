@@ -22,11 +22,17 @@ jobs:
           remove-codeql: 'true'
           remove-docker-images: 'true'
 
+      - name: Show disk layout
+        run: df -h; echo; lsblk
+
       - name: Install build dependencies
         run: |
           export DEBIAN_FRONTEND=noninteractive
-          sudo apt-get update
-          sudo apt-get install -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" bc bison build-essential ccache curl flex g++-multilib \
+          sudo mkdir -p /mnt/apt/lists/partial /mnt/apt/cache/archives/partial
+          sudo chown -R $(id -u):$(id -g) /mnt/apt
+          APT_OPTS="-o Dir::State::Lists=/mnt/apt/lists -o Dir::Cache=/mnt/apt/cache"
+          sudo apt-get $APT_OPTS update
+          sudo apt-get $APT_OPTS install -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" bc bison build-essential ccache curl flex g++-multilib \
             gcc-multilib git git-lfs gnupg gperf imagemagick lib32readline-dev lib32z1-dev \
             libelf-dev liblz4-tool libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop \
             pngcrush rsync schedtool squashfs-tools xsltproc zip zlib1g-dev python3 \
