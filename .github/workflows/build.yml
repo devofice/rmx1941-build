@@ -14,8 +14,8 @@ jobs:
       - name: Maximize build space
         uses: easimon/maximize-build-space@master
         with:
-          root-reserve-mb: 4096
-          swap-size-mb: 2048
+          root-reserve-mb: 16384
+          swap-size-mb: 4096
           remove-dotnet: 'true'
           remove-android: 'true'
           remove-haskell: 'true'
@@ -43,8 +43,8 @@ jobs:
         run: |
           git config --global user.name "builder"
           git config --global user.email "builder@localhost"
-          mkdir -p android/lineage
-          cd android/lineage
+          mkdir -p /mnt/android/lineage
+          cd /mnt/android/lineage
           repo init -u https://github.com/LineageOS/android.git -b lineage-20.0 --depth=1 --git-lfs --no-clone-bundle
           mkdir -p .repo/local_manifests
           cp "$GITHUB_WORKSPACE/local_manifest.xml" .repo/local_manifests/rmx1941.xml
@@ -52,7 +52,7 @@ jobs:
 
       - name: Patch BoardConfig for available toolchain
         run: |
-          cd android/lineage/device/realme/RMX1941
+          cd /mnt/android/lineage/device/realme/RMX1941
           sed -i 's|aarch64-linux-gnu-7.5/bin/aarch64-linux-gnu-|aarch64-linux-android-4.9/bin/aarch64-linux-android-|' BoardConfig.mk
           sed -i 's|arm-linux-gnueabihf-7.5/bin/arm-linux-gnueabihf-|arm-linux-androideabi-4.9/bin/arm-linux-androideabi-|' BoardConfig.mk
           sed -i 's|TARGET_KERNEL_CLANG_COMPILE := true|TARGET_KERNEL_CLANG_COMPILE := false|' BoardConfig.mk
@@ -63,9 +63,10 @@ jobs:
 
       - name: Build
         run: |
-          cd android/lineage
+          cd /mnt/android/lineage
           export CCACHE_EXEC=$(command -v ccache)
           export USE_CCACHE=1
+          export CCACHE_DIR=/mnt/ccache
           source build/envsetup.sh
           breakfast RMX1941
           mka bacon -j4
@@ -76,6 +77,6 @@ jobs:
         with:
           name: lineage-20-RMX1941
           path: |
-            android/lineage/out/target/product/RMX1941/*.zip
-            android/lineage/out/target/product/RMX1941/*.img
+            /mnt/android/lineage/out/target/product/RMX1941/*.zip
+            /mnt/android/lineage/out/target/product/RMX1941/*.img
           retention-days: 14
