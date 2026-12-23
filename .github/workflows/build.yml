@@ -49,6 +49,17 @@ jobs:
           cp "$GITHUB_WORKSPACE/local_manifest.xml" .repo/local_manifests/rmx1941.xml
           repo sync -c -j4 --force-sync --no-clone-bundle --no-tags
 
+      - name: Patch BoardConfig for available toolchain
+        run: |
+          cd android/lineage/device/realme/RMX1941
+          sed -i 's|aarch64-linux-gnu-7.5/bin/aarch64-linux-gnu-|aarch64-linux-android-4.9/bin/aarch64-linux-android-|' BoardConfig.mk
+          sed -i 's|arm-linux-gnueabihf-7.5/bin/arm-linux-gnueabihf-|arm-linux-androideabi-4.9/bin/arm-linux-androideabi-|' BoardConfig.mk
+          sed -i 's|TARGET_KERNEL_CLANG_COMPILE := true|TARGET_KERNEL_CLANG_COMPILE := false|' BoardConfig.mk
+          sed -i '/TARGET_KERNEL_ADDITIONAL_FLAGS += HOSTCFLAGS/d' BoardConfig.mk
+          sed -i '/TARGET_KERNEL_CLANG_VERSION/d' BoardConfig.mk
+          sed -i '/TARGET_KERNEL_CLANG_PATH/d' BoardConfig.mk
+          grep -nE "CROSS_COMPILE|CLANG_COMPILE" BoardConfig.mk
+
       - name: Build
         run: |
           cd android/lineage
